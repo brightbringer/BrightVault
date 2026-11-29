@@ -2,10 +2,10 @@
   <img src="assets/brightvault.png" alt="BrightVault Logo" width="128" />
 </p>
 
-<h1 align="center">BrightVault v0.701</h1>
+<h1 align="center">BrightVault v0.702</h1>
 
 <p align="center">
-  <strong>Cofre pessoal criptografado em vídeo óptico de alta densidade com Blindagem Cross-Frame RS</strong><br/>
+  <strong>Cofre pessoal criptografado em vídeo óptico de alta densidade com Blindagem Cross-Frame RS e Chroma Key</strong><br/>
   Executável único para Windows · Criptografia Pós-Quântica em Cascata · Encode/Decode 4× Paralelo · Atualização Automática
 </p>
 
@@ -19,14 +19,19 @@ Todo o ecossistema é desenvolvido sob rigorosos princípios **White-Hat**, com 
 
 ---
 
-## ✨ Novidades da v0.701
+## ✨ Novidades da v0.702
 
-- **🛡️ Blindagem Anti-Apagão YouTube (Cross-Frame RS — `YTCF`):** correção de erros inter-frame em `GF(2^8)` com modos *Automático*, *Máximo* (`K=6, M=2` — sobrevive até 25% do vídeo destruído), *Alto* (`K=8, M=2`) e *Desligado*, com parada antecipada assim que os stripes ficam recuperáveis.
-- **⚡ Encode 4× e Decode 4× Particionados + `yt-dlp` Paralelo (`-N 8`):** codificação VP9/AV1 e decodificação de vídeos longos divididas automaticamente em 4 partições simultâneas, somadas a downloads paralelos de 8 fragmentos no `yt-dlp`.
-- **📦 Empacotamento Híbrido por Camadas (v3) + Dicionário Web Zstd (`WebDictV1`):** agrupa arquivos de texto/código em blocos sólidos independentes por profundidade de pasta, aplica dicionário Web embutido estilo Brotli (-15% a -45% em HTML/CSS/JS) e isola falhas parciais.
-- **🖼️ Calibração Real para Imagem Estática no Fundo:** as barras de Segurança, Tamanho e Velocidade detectam automaticamente quando uma imagem parada é usada como fundo e ajustam os indicadores (com marcadores dinâmicos `5 Mín / 6 Rec` ou `6 Mín / 7 Rec`).
-- **🔌 Estabilidade em Segundo Plano (SSE `/api/events`):** conexão SSE persistente substitui a dependência de `setInterval`, impedindo que o processo se encerre quando a janela fica minimizada no Edge/Chrome.
-- **🛑 Cancelamento Real de Geração (`context.Context`):** cancelamentos encerram o FFmpeg imediatamente e removem arquivos parciais sem travar a aplicação.
+- **🟩 Chroma Key Foreground Overlay (`ProfileChromaKey`):** esconda seus dados atrás de vídeos/imagens recortados por Chroma Key (fundo verde, azul ou cor personalizada), imagens **PNG/WebP com transparência (canal alfa)** e **texto/marca d'água HD customizável**!
+  - **Margem de Segurança & Exclusão de Bordas Semitransparentes:** ignora pixels nas bordas e regiões com opacidade parcial para garantir **0 bytes corrompidos** mesmo após transcodificação agressiva.
+  - **Header Ring Adaptativo Duplo:** se o assunto recortado ou texto ocupar o topo/base, os cabeçalhos ópticos migram automaticamente para as laterais (Esquerda/Direita) sem perder a integridade.
+  - **Prévia ao Vivo + Visualizador de Máscara:** ajuste tolerância, margem e posição vendo exatamente quais blocos carregam dados em tempo real.
+- **🎨 Novas Máscaras Visuais & Estúdio Aprimorado:** novos modos estéticos/furtivos (*Vignette Noir*, *Degradê*, *Hatching* e presets artísticos calibrados) com prévia GIF animada em tempo real.
+- **🌐 Integração Direta com BrightWeb (Zero-Trace + Downloads Públicos):** metadados do Frame 0 (`SiteMetadata`) totalmente criptografados em pacotes `YTPUB001`, permitindo abrir e baixar pacotes públicos criados no BrightVault diretamente dentro do BrightWeb com *Plausible Deniability*.
+
+### Destaques acumulados da v0.701
+- **🛡️ Blindagem Anti-Apagão YouTube (Cross-Frame RS — `YTCF`):** correção de erros inter-frame em `GF(2^8)` com modos *Automático*, *Máximo* (`K=6, M=2`), *Alto* (`K=8, M=2`) e *Desligado*.
+- **⚡ Encode 4× e Decode 4× Particionados + `yt-dlp` Paralelo (`-N 8`)** e **Empacotamento Híbrido v3 + Dicionário Web Zstd (`WebDictV1`)**.
+- **🔌 Estabilidade em Segundo Plano (SSE `/api/events`)** e **Cancelamento Real de Geração (`context.Context`)**.
 
 ---
 
@@ -58,7 +63,7 @@ Você **não precisa instalar Go, Python nem dependências manualmente**:
 - **Organização, Prévia e Sincronização Incremental:**
   - Pastas hierárquicas reordenáveis, coleções, tags, linha do tempo, edição de metadados em lote, prévia instantânea antes do download (*Manifest-First*) e vídeos de atualização incremental (cadeias delta).
 - **Temas e Idiomas:** tema padrão **✨ Noite Brilhante**, além de *Noite*, *Papel*, *Deserto*, *Light*, *Rainbow* e *Crepúsculo*, em **9 idiomas** (PT, EN, ES, RU, FR, IT, JA, AR, ZH).
-- **Atualizações Automáticas:** verifica novas versões no GitHub ao abrir e 1× por dia, exibindo o indicador de versão (`v0.701`) no topo com atualização automática em 1 clique.
+- **Atualizações Automáticas:** verifica novas versões no GitHub ao abrir e 1× por dia, exibindo o indicador de versão (`v0.702`) no topo com atualização automática em 1 clique.
 
 ---
 
